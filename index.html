@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>마지환의 기말과제</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'맑은 고딕', sans-serif;
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+    color:white;
+}
+
+.container{
+    width:80%;
+    max-width:700px;
+    margin:80px auto;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:40px;
+    text-align:center;
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+.card{
+    background:white;
+    color:black;
+    padding:25px;
+    border-radius:15px;
+    margin-top:30px;
+}
+
+input{
+    padding:10px;
+    width:200px;
+    font-size:16px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    padding:10px 20px;
+    margin-top:15px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#result{
+    margin-top:20px;
+    font-weight:bold;
+    font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>마지환의 웹 콘텐츠</h1>
+
+<p>
+HTML, CSS, JavaScript를 활용하여 제작한 기말 프로젝트입니다.
+</p>
+
+<div class="card">
+
+<h2>BMI 계산기</h2>
+
+<p>키(cm)와 몸무게(kg)를 입력하세요.</p>
+
+<input type="number" id="height" placeholder="키(cm)">
+
+<br><br>
+
+<input type="number" id="weight" placeholder="몸무게(kg)">
+
+<br>
+
+<button onclick="calculateBMI()">
+BMI 계산하기
+</button>
+
+<p id="result"></p>
+
+</div>
+
+</div>
+
+<script>
+
+function calculateBMI(){
+
+let height =
+document.getElementById("height").value/100;
+
+let weight =
+document.getElementById("weight").value;
+
+let bmi =
+(weight/(height*height)).toFixed(1);
+
+let message="";
+
+if(bmi<18.5){
+    message="저체중";
+}
+else if(bmi<25){
+    message="정상";
+}
+else{
+    message="과체중";
+}
+
+document.getElementById("result").innerHTML=
+"BMI : "+bmi+" ("+message+")";
+
+}
+
+</script>
+
+</body>
+</html>
